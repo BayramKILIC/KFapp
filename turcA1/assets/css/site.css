@@ -170,6 +170,11 @@ table.conj td:nth-child(3) { font-size: 1.5rem; font-weight: 700; }
 .btn:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--violet-dark); }
 .btn.alt { color: var(--ink); background: #fff; }
 .suite { display: flex; flex-wrap: wrap; gap: 18px; }
+/* construction pas à pas (à partir de la leçon 5) : suffixe en turquoise, lettre qui change ou s'ajoute en rouge */
+.sx { color: var(--violet); font-weight: 700; } .rg { color: var(--red); font-weight: 700; }
+.pas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 var(--line); padding: 12px 18px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--violet-dark); font-size: 1.5rem; font-weight: 700; max-width: 760px; }
+.pas .tr { font-weight: 700; } .pas .res { font-size: 1.15em; } .pas s { opacity: .55; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+.pas .plus, .pas .arrow { color: var(--soft); } .pas .en { font-size: 1em; }
 @media (min-width: 620px) { .fam.three { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 619px) { .fam.three { grid-template-columns: 1fr; } }
 footer { margin-top: calc(var(--line) * 2); background: var(--violet); color: #fff; padding: var(--line) 20px; text-align: center; }
