@@ -63,6 +63,7 @@ PALETTE = {
     "gold": (233, 181, 59), "gold_tint": (251, 243, 221), "gold_ink": (122, 86, 7),
     "ok": (30, 138, 90), "ok_tint": (227, 244, 236), "no": (194, 65, 45), "no_tint": (251, 233, 229),
     "mute": (176, 171, 196), "white": (255, 255, 255), "night": (29, 26, 51),
+    "blue": (47, 98, 201), "blue_tint": (232, 240, 253),
     # plan de ville (module 6)
     "road": (226, 222, 238), "grass": (211, 235, 219), "grass_ink": (36, 112, 74), "plan": (247, 245, 252),
 }
@@ -83,6 +84,11 @@ STYLES = {
     "fr": {"color": "brand", "bold": True},        # mot français dans un texte turc : violet et gras
     "frok": {"color": "ok", "bold": True},
     "frno": {"color": "no", "bold": True, "strike": True},
+    # article partitif (module 8) : du = masculin bleu, de la = féminin rouge, de l' = violet, des = pluriel vert
+    "am": {"color": "blue", "bg": "blue_tint"},
+    "af": {"color": "no", "bg": "no_tint"},
+    "av": {"color": "brand", "bg": "tint"},
+    "ap": {"color": "ok", "bg": "ok_tint"},
 }
 FONT_CANDIDATES = {
     "display": ["fonts/BricolageGrotesque-Bold.ttf", "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf",
@@ -141,6 +147,13 @@ def Dot(id, x, y, r=26, fill="gold", outline="white", width=6, label="", lcolor=
 def Countdown(id, x, y, w, label="", seconds=None, color="brand"):
     """seconds=None : le compte à rebours dure tout le beat."""
     return dict(type="countdown", id=id, x=x, y=y, w=w, label=label, seconds=seconds, color=color)
+
+
+def Mark(id, target, sub, kind="ring", color="no", nth=0, width=7, pad=12):
+    """Geste du professeur sur un texte déjà affiché : kind = "ring" (entourer), "strike" (barrer) ou "under" (souligner).
+    target : id du texte ; sub : le passage visé (texte brut, sans balisage) ; nth : quelle occurrence (0 = la première).
+    Il se dessine progressivement quand il apparaît, comme un trait de stylo."""
+    return dict(type="mark", id=id, target=target, sub=sub, kind=kind, color=color, nth=nth, width=width, pad=pad)
 
 
 def TR(text):
@@ -435,6 +448,55 @@ def draw_arrow(img, el, lays, els, progress=1.0):
                    (bx - h * math.cos(ang + 0.45), by - h * math.sin(ang + 0.45))], fill=c)
 
 
+def mark_box(el, lays):
+    """Rectangle (x0, y0, x1, y1) du passage visé par un Mark, ou None s'il est introuvable."""
+    lay = lays.get(el["target"])
+    if not lay:
+        return None
+    k, start = -1, 0
+    for _ in range(el["nth"] + 1):
+        k = lay["plain"].find(el["sub"], start)
+        if k < 0:
+            return None
+        start = k + 1
+    cs = [c for c in lay["chars"][k:k + len(el["sub"])] if c]
+    if not cs:
+        return None
+    return min(c[0] for c in cs), min(c[1] for c in cs), max(c[2] for c in cs), max(c[3] for c in cs)
+
+
+def draw_mark(img, el, lays, progress=1.0):
+    if progress <= 0:
+        return
+    bb = mark_box(el, lays)
+    if not bb:
+        return
+    x0, y0, x1, y1 = bb
+    d = ImageDraw.Draw(img)
+    c = col(el["color"]) + (255,)
+    w, pad = el["width"], el["pad"]
+    if el["kind"] == "ring":                                      # boucle de stylo, légèrement ouverte
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + 2
+        rx, ry = (x1 - x0) / 2 + pad, (y1 - y0) / 2 + pad * 0.55
+        n = max(2, int(64 * progress))
+        pts = []
+        for i in range(n + 1):
+            t = i / 64
+            ang = math.radians(205 + 375 * t)
+            k = 1 + 0.07 * t
+            pts.append((cx + rx * k * math.cos(ang), cy + ry * k * math.sin(ang)))
+        d.line(pts, fill=c, width=w, joint="curve")
+    elif el["kind"] == "strike":
+        ya, yb = y0 + (y1 - y0) * 0.62, y0 + (y1 - y0) * 0.48
+        xa, xb = x0 - 8, x1 + 8
+        d.line([(xa, ya), (xa + (xb - xa) * progress, ya + (yb - ya) * progress)], fill=c, width=w + 2)
+    else:                                                         # under : trait légèrement ondulé
+        yb = y1 + 8
+        n = max(2, int(30 * progress))
+        pts = [(x0 - 4 + (x1 - x0 + 8) * i / 30, yb + 3 * math.sin(i / 30 * math.pi * 2)) for i in range(n + 1)]
+        d.line(pts, fill=c, width=w, joint="curve")
+
+
 def draw_bubble(img, e, dy=0, alpha=1.0):
     x0, y0, x1, y1 = e["x"], e["y"] + dy, e["x"] + e["w"], e["y"] + e["h"] + dy
     line = col("line" if e["dim"] else e["outline"]) + (255,)
@@ -649,6 +711,9 @@ class Renderer:
         for i, e in state.items():
             if e["type"] == "arrow":
                 draw_arrow(img, e, lays, state, ease if i in enter else 1.0)
+        for i, e in state.items():
+            if e["type"] == "mark":
+                draw_mark(img, e, lays, (draw_p if move else ease) if i in enter else 1.0)
         self.chrome(img, chapter)
         return img.convert("RGB")
 
@@ -1026,6 +1091,8 @@ def build(module_file, draft=False, scenes_sel=None):
 
             # --- images du beat
             changed = state != prev_state
+            if changed and not b.get("anim") and not b["clear"] and prev_state and any(state[i]["type"] == "mark" for i in enter if i in state):
+                b = dict(b, anim=0.7)
             ntr = int(round(TRANS * FPS)) if changed else 0
             if changed and b.get("anim") and prev_state and not b["clear"]:
                 # transition animée : glissement des éléments déplacés, tracés dessinés ; seuls les vrais nouveaux éléments apparaissent en fondu
