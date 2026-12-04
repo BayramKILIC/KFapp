@@ -5,7 +5,7 @@ Lancement :  py video_engine.py modul_08_video.py            (voix)
              py video_engine.py modul_08_video.py --draft    (sans voix, pour contrôler les écrans)
 
 Même structure générale que les modules 5 et 7, avec les choix du 04/12 :
-  - accroche : une seule question, puis « Bu derste bu konuyu ve daha birçok önemli konuyu beraber ele alacağız. » ;
+  - pas d'accroche : la vidéo commence directement par « Merhaba! » ;
   - explications de professeur, comme à un enfant : des phrases complètes, et pour chaque phrase un geste à l'écran au
     même moment (Mark : entourer, barrer, souligner ; flèches ; mots qui glissent ; couleurs) ;
   - code couleur du module : du = bleu (masculin), de la = rouge (féminin), de l' = violet, des = vert (pluriel),
@@ -209,16 +209,10 @@ PANEL_IDS = ["word", "wtr", "num", "exb", "exf", "ext"]
 SCENES = []
 
 # =============================================================================
-# 1. Giriş : une question, la promesse, le rappel du site, le programme
+# 1. Giriş : « Merhaba », le rappel du site, le programme (pas d'accroche, choix du 04/12)
 # =============================================================================
-b = [beat(clear=True, show=[Badge("q1n", "Soru", CX, 220, size=36, fill="gold", color="ink", align="center"),
-                            T("q1", "Fransızcada “ekmek yiyorum” derken\nekmeğin önüne neden [küçük bir kelime|hl]\nkoymak zorundasın?",
-                              CX, 310, size=70, font="display", align="center", line_h=1.25, max_w=1700)],
-          say=TR("Fransızcada ekmek yiyorum derken, ekmeğin önüne neden küçük bir kelime koymak zorundasın?"), pause=0.6),
-     beat(show=[Box("prb", 160, 800, 1600, 110, fill="brand", outline=None, radius=55),
-                T("pr", "Bu derste bu konuyu ve daha birçok önemli konuyu beraber ele alacağız.", CX, 826, size=44, color="white", align="center")],
-          say=TR("Bu derste bu konuyu ve daha birçok önemli konuyu beraber ele alacağız."), pause=0.6),
-     beat(clear=True, show=[Img("hero", IMG + "m08-hero.webp", 120, 150, 1680, 630, radius=36),
+b = [
+     beat(show=[Img("hero", IMG + "m08-hero.webp", 120, 150, 1680, 630, radius=36),
                             Box("hb", 120, 640, 1680, 140, fill="night", outline=None, radius=0, alpha=0.78),
                             T("h1", "Modül 8 · [Restoranda|gold]", 170, 668, size=76, font="display", color="white"),
                             Badge("url", "Alıştırmalar · Modül testi · PDF özet fişi:  kolayfransizca.app", CX, 850, size=38, fill="gold", color="ink", align="center")],
@@ -400,11 +394,11 @@ b += qcm(2, 0, "Garson: « Vous avez choisi ? »", ["Oui, comme une entrée, une
 SCENES.append(scene("Sipariş vermek", b, fit=False))
 
 # =============================================================================
-# 5. du, de la, des : le cœur du module (réponse à la question du début)
+# 5. du, de la, des : le cœur du module
 # =============================================================================
 FSX = layout_text(T("_", "Je mange", 140, 640, size=96, font="display"))["bbox"][2] + 30
 b = [beat(clear=True, show=chapter(4, "Bu modülün en önemli konusu. Acele etmeden, adım adım."),
-          say=TR("Dördüncü bölüm. Bu modülün en önemli konusuna geldik. Dersin başındaki sorunun cevabı da burada. Acele etmeden, adım adım gidelim."), pause=0.3),
+          say=TR("Dördüncü bölüm. Bu modülün en önemli konusuna geldik. Acele etmeden, adım adım gidelim."), pause=0.3),
      beat(clear=True, show=[Badge("s1", "Türkçe", 140, 200, size=34, fill="tint", color="brand_dark"),
                             T("tk", "Ekmek yiyorum.", 420, 280, size=96, font="display")],
           say=TR("Türkçede ekmek yiyorum deriz."), pause=0.2),
@@ -460,11 +454,11 @@ b += qcm(3, 0, "Je bois ___ eau.", ["du", "de la", "de l'"], 2, ("l'eau : sesli 
          TR("Sıra sende. Su içiyorum. Boşluğa hangisi gelir?"), label="Sıra sende", qsize=84)
 b += qcm(4, 0, "Il y a ___ frites avec le poulet.", ["des", "du", "de la"], 0, ("les frites : çoğul → « des frites »", "Doğru cevap birinci şık. İsim çoğul."),
          TR("Bir tane daha."), label="Sıra sende", qsize=72)
-b.append(beat(clear=True, show=[Badge("ans", "Dersin başındaki soru", CX, 220, size=34, fill="gold", color="ink", align="center"),
+b.append(beat(clear=True, show=[Badge("ans", "Özetle", CX, 220, size=34, fill="gold", color="ink", align="center"),
                                 T("an1", "Fransızcada ismin önü [asla boş kalmaz|hl].", CX, 330, size=66, font="display", align="center"),
                                 T("an2", "Je mange [du|am] pain.", CX, 480, size=90, font="display", align="center"),
                                 T("an3", "Bu küçük kelime « biraz, bir kısmı » demektir.", CX, 640, size=48, font="regular", color="soft", align="center")],
-              say=[TR("Dersin başındaki soruya artık cevap verebilirsin. Fransızcada ismin önü asla boş kalmaz. Bu küçük kelime biraz, bir kısmı demektir."), G(15)], pause=0.6))
+              say=[TR("Özetleyelim. Fransızcada ismin önü asla boş kalmaz. Bu küçük kelime biraz, bir kısmı demektir."), G(15)], pause=0.6))
 SCENES.append(scene("du, de la, des", b, fit=False))
 
 # =============================================================================
