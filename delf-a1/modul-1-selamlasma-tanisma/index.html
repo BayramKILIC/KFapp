@@ -293,7 +293,7 @@ table.poss.pair td:first-child{width:150px;background:none;font-size:13px;color:
 #kesif .line{break-inside:avoid;counter-increment:rep}
 #kesif .line::before{content:counter(rep);flex:none;width:24px;height:24px;margin-top:6px;border-radius:50%;background:#EEEBFB;color:var(--brand);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 @media (min-width:900px){#kesif .dcols{column-count:2;column-gap:44px;column-rule:2px dashed var(--line)}}
-@media (max-width:900px){.two.wide{grid-template-columns:1fr}}
+@media (max-width:900px){.two.wide{grid-template-columns:1fr}.two.wide>figure{order:-1}}
 @media (max-width:560px){table.poss td:first-child{width:auto}.objs{grid-template-columns:repeat(2,1fr)}.idcard .idr{grid-template-columns:86px 1fr}}
 /* UX-CSS-DEBUT */
 /* --- UX : sections repliables, barre mobile, reprise, audio en cours --- */
