@@ -104,6 +104,13 @@ h2 small{font-family:'Jakarta',sans-serif;font-weight:400;font-size:9.4pt;color:
 ol.pts{margin-left:5mm}
 ol.pts li{padding:1.3mm 0;border-bottom:1px solid var(--line)}
 .key{margin-top:2mm;font-weight:700}
+.idwrap{display:grid;grid-template-columns:62mm 1fr;gap:7mm;align-items:center}
+.idc{border:1.6px solid var(--gold);background:var(--gold-tint);border-radius:3mm;padding:2.6mm 3.4mm}
+.idc p{font-size:7.4pt;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--gold-ink);margin-bottom:1.4mm}
+.idc .idr{display:grid;grid-template-columns:17mm 1fr;align-items:baseline;padding:1mm 0}
+.idc .idr span{font-size:7.8pt;font-weight:800;color:var(--brand)}
+.idc .idr b{font-family:'Bricolage',sans-serif;font-size:13pt;border-bottom:1.2px dashed var(--gold);padding-bottom:.4mm}
+.idc .idr i{grid-column:2;font-style:normal;font-size:7.8pt;color:var(--soft)}
 .key i{display:block;font-style:normal;font-weight:400;color:var(--soft);font-size:9.6pt}
 
 /* exercices */
@@ -158,7 +165,11 @@ def render(sec, n):
         return f'<section class="long">{title}{intro}{body}{tail}</section>'
     paras = "".join(f'<p class="para">{mk(p)}</p>' for p in sec.get("paras", []))
     if k == "rows":
-        return f'<section>{title}{intro}{rows(sec["rows"], sec.get("cls", ("fr", "tr")))}{paras}{tail}</section>'
+        body = rows(sec["rows"], sec.get("cls", ("fr", "tr")))
+        if sec.get("card"):         # petite carte (ex. carte d'étudiant) à gauche des phrases
+            card = "".join(f'<div class="idr"><span>{E(a)}</span><b>{E(v)}</b><i>{E(t)}</i></div>' for a, v, t in sec["card"])
+            body = f'<div class="idwrap"><div class="idc"><p>Carte d\'étudiant · Öğrenci kartı</p>{card}</div><div>{body}</div></div>'
+        return f'<section>{title}{intro}{body}{paras}{tail}</section>'
     if k == "table":
         cls = sec.get("cls") or ("c b",) * len(sec["rows"][0])
         head = ('<div class="row th">' + "".join(f'<span class="{c.split()[0]}">{mk(h)}</span>' for c, h in zip(cls, sec["head"])) + "</div>") if sec.get("head") else ""

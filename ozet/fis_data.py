@@ -4,7 +4,7 @@ Dans « sections », un tuple (a, b) place deux sections côte à côte ; le res
 
 _ABC = list(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ",
                 ["a", "be", "se", "de", "ö", "ef", "je", "aş", "i", "ji", "ka", "el", "em", "en", "o", "pe", "kü",
-                 "er", "es", "te", "ü", "ve", "dubl ve", "iks", "igrek", "zed"]))
+                 "er", "es", "te", "ü", "ve", "dubl ve", "iks", "i grek", "zed"]))
 
 FIS = {
     1: dict(
@@ -25,13 +25,38 @@ FIS = {
                      ("Elif", "Oui, madame. Bonjour !", "Evet, hanımefendi. Merhaba!"),
                  ],
                  note="Bir dükkâna veya ofise girince önce « Bonjour » de. Selam vermeden bir şey istemek kaba sayılır."),
+            dict(kind="table", title="Selamlaşmak ve vedalaşmak", small="gelirken · giderken",
+                 intro="« Bonjour » gün boyunca söylenir, akşam saat altıdan sonra « bonsoir » denir. "
+                       "« Salut » samimidir: sadece « tu » dediğin kişilere söylenir.",
+                 head=("", "Karşılaşınca", "Ayrılırken"), cls=("s", "c b", "c b"),
+                 rows=[
+                     ("gündüz", "[Bonjour|hl], madame.", "Merci, [bonne journée|gold] !"),
+                     ("akşam", "[Bonsoir|hl], monsieur.", "Au revoir, [bonne soirée|gold] !"),
+                     ("samimi", "[Salut|hl], Marie !", "[Salut|hl] ! · Au revoir !"),
+                     ("görüşmek üzere", "", "[À bientôt|gold] ! · [À demain|gold] !"),
+                 ],
+                 paras=["Sık yapılan hata: [Bonjour !|no] (ayrılırken) · Doğrusu: [Au revoir ! Bonne journée !|ok]",
+                        "Sık yapılan hata: [Salut, madame Martin !|no] · Doğrusu: [Bonjour, madame Martin !|ok]"],
+                 note="« Bonjour » ve « bonne journée » ikisi de « iyi günler » diye çevrilebilir: « bonjour » gelirken, "
+                      "« bonne journée » giderken söylenir. Akşam için de aynı kural: « bonsoir » ve « bonne soirée »."),
             dict(kind="rows", title="« Tu » mu, « vous » mu?", cls=("k", "fr", "tr"),
                  rows=[
                      ("[tu|hl] = sen", "Salut ! [Tu t'appelles|hl] comment ?", "arkadaş, aile, çocuk, yaşıt"),
-                     ("[vous|gold] = siz", "Bonjour ! [Vous vous appelez|gold] comment ?", "tanımadığın kişi, büyükler, resmi ortam"),
-                     ("[vous|gold] = siz (çoğul)", "Vous êtes Elif et Emre ?", "birden fazla kişi"),
+                     ("[vous|gold] = siz (bir kişi)", "Bonjour ! [Vous vous appelez|gold] comment ?", "tanımadığın kişi, büyükler, resmi ortam"),
+                     ("[vous|gold] = siz (çoğul)", "[Vous êtes|gold] Elif et Emre ?", "birden fazla kişi, arkadaşların bile olsa"),
                  ],
                  note="Emin değilsen her zaman « vous » kullan."),
+            dict(kind="table", title="Aynı cümle: « tu » ile ve « vous » ile",
+                 head=("", "tu · sen", "vous · siz"), cls=("s", "c b", "c b"),
+                 rows=[
+                     ("adın / adınız", "[tu|hl] t'appelles", "[vous|gold] vous appelez"),
+                     ("-sin / -siniz", "[tu|hl] es", "[vous|gold] êtes"),
+                     ("lütfen", "s'il [te|hl] plaît", "s'il [vous|gold] plaît"),
+                     ("ya sen? / ya siz?", "Et [toi|hl] ?", "Et [vous|gold] ?"),
+                     ("selam", "Salut !", "Bonjour !"),
+                 ],
+                 paras=["Sık yapılan hata: [Bonjour madame, tu t'appelles comment ?|no] · "
+                        "Doğrusu: [Bonjour madame, vous vous appelez comment ?|ok]"]),
             (dict(kind="conj", title="être", small="(olmak)",
                   rows=[("je", "[suis|hl]", "-im"), ("tu", "[es|hl]", "-sin"), ("il / elle", "[est|hl]", "-dir"),
                         ("nous", "[sommes|hl]", "-iz"), ("vous", "[êtes|hl]", "-siniz"), ("ils / elles", "[sont|hl]", "-dirler")]),
@@ -46,6 +71,43 @@ FIS = {
                      ("Je suis désolé.", "Je suis désolé[e|no].", "Üzgünüm."),
                  ],
                  note="Genel kural: dişil için sona « e » eklenir. « content » kelimesinde t okunmaz, « contente » kelimesinde okunur."),
+            dict(kind="rows", title="Ad mı, soyad mı?", small="le prénom, le nom",
+                 intro="« Nom » kelimesi « isim » gibi görünür ama formlarda ve resmî yerlerde [soyad|hl] demektir. Adın ise « prénom »'dur.",
+                 card=[("PRÉNOM", "Emre", "ad"), ("NOM", "YILMAZ", "soyad")],
+                 rows=[
+                     ("Mon [prénom|hl], c'est Emre.", "Adım Emre."),
+                     ("Mon [nom|gold], c'est Yılmaz.", "Soyadım Yılmaz."),
+                     ("Votre [nom|gold], s'il vous plaît ?", "Soyadınız, lütfen?"),
+                 ],
+                 note="« pré- » = « önce »: « prénom », soyaddan önce gelen isimdir. Formlarda soyad çoğu zaman büyük harflerle yazılır: Emre YILMAZ."),
+            dict(kind="rows", title="Anlamadığında ne dersin?",
+                 intro="Anlamamak çok normaldir. Önemli olan sessiz kalmamak.",
+                 rows=[
+                     ("[Pardon ?|hl]", "Efendim? · Pardon? (ses sonda yükselir)"),
+                     ("[Tu peux répéter|hl], s'il te plaît ?", "Tekrar edebilir misin, lütfen? (sen)"),
+                     ("[Vous pouvez répéter|gold], s'il vous plaît ?", "Tekrar edebilir misiniz, lütfen? (siz)"),
+                     ("[Plus lentement|hl], s'il vous plaît.", "Daha yavaş, lütfen."),
+                     ("Pardon, [je ne comprends pas|hl].", "Pardon, anlamıyorum."),
+                 ],
+                 note="« ne ... pas » olumsuzluğunu 4. modülde, « pouvoir » fiilini 9. modülde göreceğiz. Şimdilik bu cümleleri kalıp olarak öğren."),
+            dict(kind="rows", title="Teşekkür etmek ve özür dilemek", cls=("k", "fr", "tr"),
+                 rows=[
+                     ("[merci|hl]", "Merci beaucoup.", "Çok teşekkürler."),
+                     ("[non, merci|hl]", "Non, merci.", "bir şeyi kibarca reddederken"),
+                     ("[pardon|hl]", "Pardon !", "küçük bir şey için: birine çarptığında, yol isterken"),
+                     ("[excusez-moi|gold]", "Excusez-moi, vous êtes madame Martin ?", "birini durdurup soru sormadan önce"),
+                     ("[je suis désolé(e)|hl]", "Je suis désolé(e).", "gerçekten üzgün olduğunda, bir hata yaptığında"),
+                 ],
+                 note="« excusez-moi » kelimesinde « vous » biçimi gizlidir, bu yüzden kibardır. « désolé » bir sıfattır: kadın « désolée » yazar. "
+                      "« pardon » ve « merci » hiç değişmez."),
+            dict(kind="rows", title="Birini tanıştırmak: « voilà »", small="voilà = işte",
+                 intro="Yanındaki kişiyi tanıtmak için « voilà » ve arkasına kişiyi söylersin, fiil gerekmez.",
+                 rows=[
+                     ("[Voilà|hl] mon ami Ali.", "İşte arkadaşım Ali."),
+                     ("[Voilà|hl] notre professeur, madame Martin.", "İşte öğretmenimiz, Bayan Martin."),
+                     ("Enchanté, madame.", "Memnun oldum, hanımefendi. (erkek söylüyor)"),
+                     ("Enchanté[e|no], madame.", "Memnun oldum, hanımefendi. (kadın söylüyor)"),
+                 ]),
             dict(kind="rows", title="Vurgulu zamirler", small="moi, toi, vous",
                  intro="Kişiyi vurgulamak veya soruyu geri sormak için kullanılır.",
                  rows=[
@@ -54,9 +116,12 @@ FIS = {
                      ("Très bien, merci. Et [vous|hl] ?", "Çok iyiyim, teşekkürler. Ya siz?"),
                  ]),
             dict(kind="abc", title="Alfabe: adını harf harf söyle",
-                 intro="Sarı harfler Türkçeden en farklı okunanlar.",
-                 letters=[(l, o, l in "EGJQRUWY") for l, o in _ABC],
-                 rows=[("Vous pouvez épeler votre nom, s'il vous plaît ?", "Adınızı harf harf söyleyebilir misiniz?")]),
+                 intro="Sarı harfler Türkçedekinden farklı okunur. Dikkat: « G » je, « J » ji okunur, yani beklediğinin tam tersi.",
+                 letters=[(l, o, l in "EGHIJQUWY") for l, o in _ABC],
+                 rows=[("Vous pouvez épeler votre nom, s'il vous plaît ?", "Adınızı harf harf söyleyebilir misiniz, lütfen?"),
+                       ("Çağlar → [C cédille|hl], A, G, L, A, R", "« ç » = c cédille [se se-diy]. « ş », « ğ », « ı » yerine s, g, i dersin."),
+                       ("appelle → A, [deux P|hl], E, [deux L|hl], E", "Aynı harf iki kez geliyorsa « deux » (iki) dersin.")],
+                 note="Kendi adını ve soyadını Fransızca harflerle birkaç kez yüksek sesle kodla. Sınavda, otelde, telefonda ilk sorulan şey budur."),
             dict(kind="rows", title="Telaffuz: sondaki harf", cls=("k", "fr", "tr"),
                  rows=[
                      ("-s, -t, -x, -d, -z, -p", "salu[t|mute] · vou[s|mute] · commen[t|mute] · deu[x|mute]", "çoğu zaman okunmaz"),
