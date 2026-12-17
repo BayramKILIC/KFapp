@@ -245,6 +245,56 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
   .pass{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress .bar div{transition:none}}
+/* ===== Module 1 : enrichissement (décembre 2026) ===== */
+.two.wide{grid-template-columns:3fr 2fr}
+.steps{counter-reset:st;list-style:none;padding:0;margin:14px 0;display:grid;gap:12px}
+.steps>li{counter-increment:st;position:relative;padding:14px 16px 14px 58px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps>li::before{content:counter(st);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px}
+.steps>li>p{margin:0}
+.steps>li>p.tr{margin-top:8px;font-size:15px}
+.steps .see{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:21px;font-weight:700}
+.steps .see .tr{font-size:15px;font-weight:500}
+.steps .see .op{color:var(--ink-soft);font-weight:700}
+.add{background:#FBE7A1;border-radius:6px;padding:0 6px;box-shadow:inset 0 -3px 0 #E9B53B}
+.del{color:#D8343F;text-decoration:line-through;text-decoration-thickness:3px;background:#FDECEC;border-radius:6px;padding:0 6px}
+.prono{color:var(--brand);font-weight:800}
+.prono .k,.kl{color:#D8343F;font-weight:800}
+.wrong{font-size:14px;color:var(--no);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wrong .fr{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+table.poss{width:100%;border-collapse:separate;border-spacing:6px}
+table.poss th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:6px;border-radius:8px;text-align:left;color:var(--ink-soft)}
+table.poss td{padding:8px;border-radius:10px;font-size:16px;vertical-align:middle;background:var(--paper)}
+table.poss td:first-child{width:200px}
+table.poss td:first-child b{display:block;font-family:var(--display);color:var(--ink);font-size:17px}
+table.poss td:first-child .tr{font-size:12px}
+table.poss td .say{display:inline-grid;margin-right:8px;vertical-align:middle}
+table.poss.pair td:first-child{width:150px;background:none;font-size:13px;color:var(--ink-soft)}
+.abc{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}
+.abc button{aspect-ratio:auto;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}
+.abc button small{font-family:var(--body,inherit);font-size:11px;font-weight:600;color:var(--ink-soft)}
+.abc button:hover small{color:#fff}
+.abc button.trap{border-color:#E9B53B;background:#FFF8E0}
+.abc button.trap:hover{background:var(--brand)}
+.idcard{max-width:420px;margin:4px auto 0;background:#FFFBF2;border:2px solid #D9C79E;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.idcard .idt{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--ink-soft)}
+.idcard .idr{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}
+.idcard .idr span{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--brand)}
+.idcard .idr b{font-family:var(--display);font-size:22px;background:#fff;border:1px dashed #D9C79E;border-radius:8px;padding:4px 10px}
+.idcard .idr i{font-style:normal;font-size:13px;color:var(--ink-soft);grid-column:2}
+.objs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.obj{background:#FFFBF2;border:2px solid #EFE4CB;border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.obj img{width:100%;max-width:170px;height:auto;aspect-ratio:1/1;object-fit:contain}
+.obj .on{display:flex;align-items:center;gap:8px}
+.obj .on .fr{font-weight:700;font-size:16px}
+.obj>.tr{font-size:13px}
+#kesif .dcols{counter-reset:rep}
+#kesif .dcols>.slot{margin:0 0 6px;break-inside:avoid}
+#kesif #lines{display:contents}
+#kesif .line{break-inside:avoid;counter-increment:rep}
+#kesif .line::before{content:counter(rep);flex:none;width:24px;height:24px;margin-top:6px;border-radius:50%;background:#EEEBFB;color:var(--brand);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+@media (min-width:900px){#kesif .dcols{column-count:2;column-gap:44px;column-rule:2px dashed var(--line)}}
+@media (max-width:900px){.two.wide{grid-template-columns:1fr}}
+@media (max-width:560px){table.poss td:first-child{width:auto}.objs{grid-template-columns:repeat(2,1fr)}.idcard .idr{grid-template-columns:86px 1fr}}
 /* UX-CSS-DEBUT */
 /* --- UX : sections repliables, barre mobile, reprise, audio en cours --- */
 .say.playing{background:var(--brand);border-color:var(--brand);color:#fff;animation:sayp 1s ease-in-out infinite}
@@ -378,14 +428,14 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
   <span class="eyebrow">Keşif</span>
   <h2>Fransızca kursunda ilk gün</h2>
   <p class="lead">Elif ve Emre kursun ilk gününde tanışıyor. Önce metne bakmadan dinle, sonra metni aç.</p>
-  <div class="two">
-    <figure class="slot" data-id="M1-IMG-02" data-src="/a1/img/m01/m01-dialogue.webp" data-dim="800 × 600 px" data-alt="Sınıfta tanışan iki öğrenci" style="aspect-ratio:4/3"></figure>
-    <div class="card dlg hide-fr hide-tr" id="dlg">
-      <div class="tools" style="margin-bottom:8px">
-        <button class="btn main" id="playAll">▶ Tümünü dinle</button>
-        <button class="btn" id="tFr" aria-pressed="false">Metni göster</button>
-        <button class="btn" id="tTr" aria-pressed="false">Türkçesini göster</button>
-      </div>
+  <div class="card dlg hide-fr hide-tr" id="dlg">
+    <div class="tools" style="margin-bottom:8px">
+      <button class="btn main" id="playAll">▶ Tümünü dinle</button>
+      <button class="btn" id="tFr" aria-pressed="false">Metni göster</button>
+      <button class="btn" id="tTr" aria-pressed="false">Türkçesini göster</button>
+    </div>
+    <div class="dcols">
+      <figure class="slot" data-id="M1-IMG-02" data-src="/a1/img/m01/m01-dialogue.webp" data-dim="800 × 600 px" data-alt="Sınıfta tanışan iki öğrenci" style="aspect-ratio:4/3"></figure>
       <div id="lines"><div class="line"><span class="who">Elif</span><button aria-label="Dinle" class="say" data-say="Bonjour ! Je m'appelle Elif. Et toi, tu t'appelles comment ?" data-src="/a1/audio/m01/dialogue/m1-d01.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Bonjour ! Je m'appelle Elif. Et toi, tu t'appelles comment ?</span><br/><span class="tr">Merhaba! Benim adım Elif. Ya sen, senin adın ne?</span></div></div><div class="line"><span class="who">Emre</span><button aria-label="Dinle" class="say" data-say="Salut ! Moi, je m'appelle Emre." data-src="/a1/audio/m01/dialogue/m1-d02.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Salut ! Moi, je m'appelle Emre.</span><br/><span class="tr">Selam! Benim adım Emre.</span></div></div><div class="line"><span class="who">Elif</span><button aria-label="Dinle" class="say" data-say="Pardon ? Tu peux répéter, s'il te plaît ?" data-src="/a1/audio/m01/dialogue/m1-d03.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Pardon ? Tu peux répéter, s'il te plaît ?</span><br/><span class="tr">Pardon? Tekrar edebilir misin, lütfen?</span></div></div><div class="line"><span class="who">Emre</span><button aria-label="Dinle" class="say" data-say="Emre. E, M, R, E." data-src="/a1/audio/m01/dialogue/m1-d04.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Emre. E, M, R, E.</span><br/><span class="tr">Emre. E, M, R, E.</span></div></div><div class="line"><span class="who">Elif</span><button aria-label="Dinle" class="say" data-say="Ah, Emre ! Enchantée." data-src="/a1/audio/m01/dialogue/m1-d05.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Ah, Emre ! Enchantée.</span><br/><span class="tr">Ah, Emre! Memnun oldum.</span></div></div><div class="line"><span class="who">Emre</span><button aria-label="Dinle" class="say" data-say="Enchanté. Ça va ?" data-src="/a1/audio/m01/dialogue/m1-d06.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Enchanté. Ça va ?</span><br/><span class="tr">Memnun oldum. Nasılsın?</span></div></div><div class="line"><span class="who">Elif</span><button aria-label="Dinle" class="say" data-say="Ça va très bien, merci. Et toi ?" data-src="/a1/audio/m01/dialogue/m1-d07.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Ça va très bien, merci. Et toi ?</span><br/><span class="tr">Çok iyiyim, teşekkürler. Ya sen?</span></div></div><div class="line"><span class="who">Emre</span><button aria-label="Dinle" class="say" data-say="Très bien. Voilà notre professeur, madame Martin." data-src="/a1/audio/m01/dialogue/m1-d08.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Très bien. Voilà notre professeur, madame Martin.</span><br/><span class="tr">Çok iyi. İşte öğretmenimiz, Bayan Martin.</span></div></div><div class="line"><span class="who">Mme Martin</span><button aria-label="Dinle" class="say" data-say="Bonjour à tous ! Vous êtes Elif et Emre ?" data-src="/a1/audio/m01/dialogue/m1-d09.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Bonjour à tous ! Vous êtes Elif et Emre ?</span><br/><span class="tr">Herkese merhaba! Siz Elif ve Emre misiniz?</span></div></div><div class="line"><span class="who">Elif</span><button aria-label="Dinle" class="say" data-say="Oui, madame. Bonjour !" data-src="/a1/audio/m01/dialogue/m1-d10.mp3"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button><div class="what"><span class="fr">Oui, madame. Bonjour !</span><br/><span class="tr">Evet, hanımefendi. Merhaba!</span></div></div></div>
     </div>
   </div>
@@ -400,7 +450,47 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
 
 <section id="dilbilgisi">
   <span class="eyebrow">Dilbilgisi</span>
-  <h2>« Tu » mu, « vous » mu?</h2>
+  <h2>Selamlaşmak ve vedalaşmak</h2>
+  <p class="lead">Fransızcada selam, günün saatine ve karşındaki kişiye göre değişir. Önce karşılaşınca ne dendiğini, sonra ayrılırken ne dendiğini görelim.</p>
+  <ol class="steps" style="margin:0">
+    <li><p><b>« Bonjour »</b> gün boyunca söylenir. Türkçedeki « günaydın » ve « merhaba » ayrımı Fransızcada yoktur: sabah da öğleden sonra da « bonjour » denir.</p>
+      <div class="see"><span class="fr"><span class="add">Bonjour</span> !</span><span class="tr">Günaydın! · Merhaba! · İyi günler!</span></div></li>
+    <li><p>Akşam olunca, yaklaşık saat altıdan sonra, « bonjour » yerine <b>« bonsoir »</b> denir.</p>
+      <div class="see"><span class="fr"><span class="add">Bonsoir</span> !</span><span class="tr">İyi akşamlar!</span></div></li>
+    <li><p><b>« Salut »</b> samimidir. Sadece « tu » dediğin kişilere söylenir: arkadaşlar, aile, yaşıtların. İki anlamı vardır: karşılaşınca « selam », ayrılırken « hoşça kal ».</p>
+      <div class="see"><span class="fr"><span class="add">Salut</span> !</span><span class="tr">Selam! · Hoşça kal!</span></div></li>
+  </ol>
+  
+  <div class="two">
+    <div class="card stack">
+      <h3>Karşılaşınca</h3>
+      <div class="ex"><button class="say" data-say="Bonjour, madame." data-src="/a1/audio/m01/voc/m1-v01-ex.mp3"></button><div><span class="fr"><mark>Bonjour</mark>, madame.</span><br><span class="tr">Merhaba, hanımefendi. (gündüz)</span></div></div>
+      <div class="ex"><button class="say" data-say="Bonsoir, monsieur." data-src="/a1/audio/m01/voc/m1-v02-ex.mp3"></button><div><span class="fr"><mark>Bonsoir</mark>, monsieur.</span><br><span class="tr">İyi akşamlar, beyefendi. (akşam)</span></div></div>
+      <div class="ex"><button class="say" data-say="Salut, Marie !" data-src="/a1/audio/m01/voc/m1-v03-ex.mp3"></button><div><span class="fr"><mark>Salut</mark>, Marie !</span><br><span class="tr">Selam, Marie! (samimi)</span></div></div>
+    </div>
+    <div class="card stack">
+      <h3>Ayrılırken</h3>
+      <div class="ex"><button class="say" data-say="Au revoir et merci." data-src="/a1/audio/m01/voc/m1-v04-ex.mp3"></button><div><span class="fr"><mark>Au revoir</mark> et merci.</span><br><span class="tr">Hoşça kalın ve teşekkürler.</span></div></div>
+      <div class="ex"><button class="say" data-say="Merci, bonne journée !" data-src="/a1/audio/m01/voc/m1-v07-ex.mp3"></button><div><span class="fr">Merci, <mark>bonne journée</mark> !</span><br><span class="tr">Teşekkürler, iyi günler! (gündüz ayrılırken)</span></div></div>
+      <div class="ex"><button class="say" data-say="Au revoir, bonne soirée !" data-src="/a1/audio/m01/voc/m1-v08-ex.mp3"></button><div><span class="fr">Au revoir, <mark>bonne soirée</mark> !</span><br><span class="tr">Hoşça kalın, iyi akşamlar! (akşam ayrılırken)</span></div></div>
+      <div class="ex"><button class="say" data-say="Au revoir, à bientôt !" data-src="/a1/audio/m01/voc/m1-v05-ex.mp3"></button><div><span class="fr">Au revoir, <mark>à bientôt</mark> !</span><br><span class="tr">Hoşça kal, yakında görüşürüz!</span></div></div>
+      <div class="ex"><button class="say" data-say="Bonne soirée, à demain !" data-src="/a1/audio/m01/voc/m1-v06-ex.mp3"></button><div><span class="fr">Bonne soirée, <mark>à demain</mark> !</span><br><span class="tr">İyi akşamlar, yarın görüşürüz!</span></div></div>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><p><b>Dikkat: « bonjour » mu, « bonne journée » mi?</b> İkisi de Türkçeye « iyi günler » diye çevrilebilir ama aynı anda söylenmez. « Bonjour » karşılaşınca, « bonne journée » ayrılırken söylenir.</p>
+      <div class="see"><span class="fr">Bonjour !</span><span class="tr">gelirken</span><span class="op">→</span><span class="fr">Bonne journée !</span><span class="tr">giderken</span></div></li>
+    <li><p>Akşam için de aynı kural geçerlidir: « bonsoir » karşılaşınca, « bonne soirée » ayrılırken söylenir.</p>
+      <div class="see"><span class="fr">Bonsoir !</span><span class="tr">gelirken</span><span class="op">→</span><span class="fr">Bonne soirée !</span><span class="tr">giderken</span></div></li>
+    <li><p>Selamın arkasına <b>« monsieur »</b> (beyefendi) ya da <b>« madame »</b> (hanımefendi) eklersen daha kibar olur. Soyadını bilmen gerekmez.</p>
+      <div class="see"><span class="fr">Bonjour, <span class="add">madame</span>.</span><span class="op">·</span><span class="fr">Au revoir, <span class="add">monsieur</span>.</span></div></li>
+  </ol>
+  <div class="card stack">
+    <div class="wrong"><span>Sık yapılan hata:</span><span class="fr">Bonjour ! (ayrılırken)</span><span>Doğrusu: <b class="fr" style="text-decoration:none;color:var(--ok)">Au revoir ! Bonne journée !</b></span></div>
+    <div class="wrong"><span>Sık yapılan hata:</span><span class="fr">Salut, madame Martin !</span><span>Doğrusu: <b class="fr" style="text-decoration:none;color:var(--ok)">Bonjour, madame Martin !</b></span></div>
+  </div>
+
+  <h2 style="margin-top:20px">« Tu » mu, « vous » mu?</h2>
   <p class="lead">Fransızcada Türkçedeki « sen » ve « siz » ayrımının aynısı vardır.</p>
   <div class="two">
     <div class="card stack">
@@ -415,6 +505,26 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
       <p>Tanımadığın kişiler, yaşça büyükler ve resmi durumlar için.</p>
       <div class="ex"><button class="say" data-say="Bonjour ! Vous vous appelez comment ?" data-src="/a1/audio/m01/gram/m1-g02.mp3"></button><div><span class="fr">Bonjour ! Vous vous appelez comment ?</span><br><span class="tr">Merhaba! Adınız ne?</span></div></div>
     </div>
+  </div>
+  <ol class="steps" style="margin:0">
+    <li><p><b>« vous » iki iş görür</b>, tıpkı Türkçedeki « siz » gibi. Birincisi: tek bir kişiye kibarca hitap etmek.</p>
+      <div class="see"><span class="fr"><span class="add">Vous</span> êtes madame Martin ?</span><span class="tr">Siz Bayan Martin misiniz? (bir kişi, kibar)</span></div></li>
+    <li><p>İkincisi: birden fazla kişiye hitap etmek. Bu kişiler arkadaşın olsa bile « vous » kullanılır. Diyalogda öğretmen iki öğrenciye birden konuşuyor:</p>
+      <div class="see"><button class="say" data-say="Bonjour à tous ! Vous êtes Elif et Emre ?" data-src="/a1/audio/m01/dialogue/m1-d09.mp3"></button><span class="fr"><span class="add">Vous</span> êtes Elif et Emre ?</span></div>
+      <p class="tr">Siz Elif ve Emre misiniz? (iki kişi)</p></li>
+    <li><p><b>« tu » ya da « vous » seçince cümlenin geri kalanı da değişir:</b> fiil, « lütfen » kelimesi ve « ya sen? » sorusu. Aşağıdaki tabloda aynı cümlenin iki halini yan yana görebilirsin.</p></li>
+  </ol>
+  <div class="card stack">
+    <h3>Aynı cümle: « tu » ile ve « vous » ile</h3>
+    <table class="poss pair">
+      <tr><th></th><th>tu · sen</th><th>vous · siz</th></tr>
+      <tr><td>senin adın / sizin adınız</td><td><button class="say" data-say="tu t'appelles" data-src="/a1/audio/m01/gram/m1-g10.mp3"></button><b>tu</b> t'appelles</td><td><button class="say" data-say="vous vous appelez" data-src="/a1/audio/m01/gram/m1-g13.mp3"></button><b>vous</b> vous appelez</td></tr>
+      <tr><td>...-sin / ...-siniz</td><td><button class="say" data-say="tu es" data-src="/a1/audio/m01/gram/m1-g04.mp3"></button><b>tu</b> es</td><td><button class="say" data-say="vous êtes" data-src="/a1/audio/m01/gram/m1-g07.mp3"></button><b>vous</b> êtes</td></tr>
+      <tr><td>lütfen</td><td><button class="say" data-say="s'il te plaît" data-src="/a1/audio/m01/voc/m1-v11.mp3"></button>s'il <b>te</b> plaît</td><td><button class="say" data-say="s'il vous plaît" data-src="/a1/audio/m01/voc/m1-v10.mp3"></button>s'il <b>vous</b> plaît</td></tr>
+      <tr><td>Ya sen? / Ya siz?</td><td><button class="say" data-say="et toi ?" data-src="/a1/audio/m01/voc/m1-v23.mp3"></button>Et <b>toi</b> ?</td><td><button class="say" data-say="et vous ?" data-src="/a1/audio/m01/voc/m1-v24.mp3"></button>Et <b>vous</b> ?</td></tr>
+      <tr><td>selam</td><td><button class="say" data-say="salut" data-src="/a1/audio/m01/voc/m1-v03.mp3"></button>Salut !</td><td><button class="say" data-say="bonjour" data-src="/a1/audio/m01/voc/m1-v01.mp3"></button>Bonjour !</td></tr>
+    </table>
+    <div class="wrong"><span>Sık yapılan hata:</span><span class="fr">Bonjour madame, tu t'appelles comment ?</span><span>Doğrusu: <b class="fr" style="text-decoration:none;color:var(--ok)">Bonjour madame, vous vous appelez comment ?</b></span></div>
   </div>
   <div class="tip"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1D1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.3 1.6 1.5 2.5h5c.2-.9.7-1.7 1.5-2.5A6 6 0 0 0 12 3z"/></svg></div><div><strong>Öğretmenin tavsiyesi</strong>Emin değilsen her zaman « vous » kullan. Karşındaki kişi isterse sana « tu » demeni söyler.</div></div>
   <div class="pnote"><strong>Öğretmenin notu</strong>« Tu t'appelles comment ? » bir soru cümlesidir. Soru sormanın kurallarını 2. ve 4. modüllerde ayrıntılı olarak göreceğiz.</div>
@@ -444,7 +554,34 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
       </table>
     </div>
   </div>
-  <div class="tip"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1D1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.3 1.6 1.5 2.5h5c.2-.9.7-1.7 1.5-2.5A6 6 0 0 0 12 3z"/></svg></div><div><strong>Öğretmenin tavsiyesi</strong>« Je m'appelle » kalıbını şimdilik olduğu gibi ezberle. Bu fiilin kuralını 5. modülde göreceğiz.</div></div>
+  <h3 style="margin-top:18px">« être » fiilini anlamak</h3>
+  <ol class="steps">
+    <li><p><b>Türkçede bir ek, Fransızcada ayrı bir kelime.</b> Türkçede « Türk-üm » derken « -üm » ekini kelimeye yapıştırırız. Fransızcada bu ekin işini ayrı bir kelime yapar: « être » fiili.</p>
+      <div class="see"><span class="tr" style="font-size:19px">Türk<b>üm</b></span><span class="op">→</span><span class="fr">Je <span class="add">suis</span> turc.</span></div></li>
+    <li><p><b>Özne her zaman söylenir.</b> Türkçede « Türküm » demek yeter, « ben » demene gerek yoktur. Fransızcada « je », « tu », « il » gibi kelimeleri atlayamazsın.</p>
+      <div class="see"><span class="fr"><span class="del">Suis turc.</span></span><span class="op">→</span><span class="fr"><span class="add">Je</span> suis turc.</span></div></li>
+    <li><p><b>« o » için iki kelime var.</b> Türkçede kadın için de erkek için de « o » deriz. Fransızcada erkek için « il », kadın için « elle » denir. Çoğulda da aynı ayrım vardır: « ils » ve « elles ».</p>
+      <div class="see"><span class="fr"><span class="add">Il</span> est turc.</span><span class="tr">O (erkek) Türk.</span><span class="op">·</span><span class="fr"><span class="add">Elle</span> est turque.</span><span class="tr">O (kadın) Türk.</span></div></li>
+    <li><p><b>Okunuşa dikkat.</b> « tu es » ve « il est » kelimelerinde sondaki harfler okunmaz, ikisi de aynı sesle biter. « vous êtes » derken « s » harfi arkadaki sesli harfe bağlanır ve [z] gibi okunur.</p>
+      <div class="see"><span class="fr">tu es</span><span class="prono">[tü e]</span><span class="op">·</span><span class="fr">il est</span><span class="prono">[il e]</span><span class="op">·</span><span class="fr">vous êtes</span><span class="prono">[vu-<span class="k">z</span>et]</span></div></li>
+  </ol>
+  <h3 style="margin-top:18px">« s'appeler » fiilini anlamak</h3>
+  <ol class="steps">
+    <li><p><b>Kelimesi kelimesine: « kendimi ... diye çağırıyorum ».</b> Bu yüzden öznenin arkasına küçük bir kelime daha gelir. « Je m'appelle Emre » cümlesinde üç parça vardır:</p>
+      <div class="see"><span class="fr">Je</span><span class="op">+</span><span class="fr"><span class="add">m'</span></span><span class="op">+</span><span class="fr">appelle</span><span class="op">→</span><span class="fr">Je <span class="add">m'</span>appelle Emre.</span></div></li>
+    <li><p><b>Bu küçük kelime kişiye göre değişir.</b> Tablodaki sarı parçalara bak: « je » ile « m' », « tu » ile « t' », « il » ve « elle » ile « s' » gelir.</p>
+      <div class="see"><span class="fr">je <span class="add">m'</span>appelle</span><span class="op">·</span><span class="fr">tu <span class="add">t'</span>appelles</span><span class="op">·</span><span class="fr">il <span class="add">s'</span>appelle</span></div></li>
+    <li><p><b>Kesme işareti neden var?</b> Aslında bu kelimeler « me », « te » ve « se »'dir. Ama « appelle » sesli harfle başladığı için « e » düşer ve yerine kesme işareti gelir.</p>
+      <div class="see"><span class="fr">m<span class="del">e</span> + appelle</span><span class="op">→</span><span class="fr"><span class="add">m'</span>appelle</span></div></li>
+    <li><p><b>Okunuş: dört biçim aynı okunur.</b> « appelle », « appelles » ve « appellent » yazılışları farklıdır ama hepsi [a-pel] okunur. Sadece « nous » ve « vous » biçimleri farklıdır.</p>
+      <div class="see"><span class="fr">je m'appelle · tu t'appelles · ils s'appellent</span><span class="prono">[a-pel]</span></div>
+      <div class="see"><span class="fr">nous nous appelons</span><span class="prono">[a-plon]</span><span class="op">·</span><span class="fr">vous vous appelez</span><span class="prono">[a-ple]</span></div></li>
+  </ol>
+  <div class="card stack">
+    <div class="wrong"><span>Sık yapılan hata:</span><span class="fr">Je appelle Emre.</span><span>Doğrusu: <b class="fr" style="text-decoration:none;color:var(--ok)">Je m'appelle Emre.</b></span></div>
+    <div class="wrong"><span>Sık yapılan hata:</span><span class="fr">Tu m'appelles comment ?</span><span>Doğrusu: <b class="fr" style="text-decoration:none;color:var(--ok)">Tu t'appelles comment ?</b></span></div>
+  </div>
+  <div class="tip"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1D1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.3 1.6 1.5 2.5h5c.2-.9.7-1.7 1.5-2.5A6 6 0 0 0 12 3z"/></svg></div><div><strong>Öğretmenin tavsiyesi</strong>Şimdilik « je m'appelle », « tu t'appelles » ve « vous vous appelez » kalıplarını bilmen yeterli. Bu tür fiillerin kuralını 5. modülde ayrıntılı olarak göreceğiz.</div></div>
 
   <div class="card">
     <div class="head-row">
@@ -463,12 +600,97 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
     <div style="margin-top:12px"><div class="pnote"><strong>Öğretmenin notu</strong>Sıfatların eril ve dişil hallerini 3. modülde ayrıntılı olarak göreceğiz. Şimdilik bu modüldeki dört sıfatı bilmen yeterli.</div></div>
   </div>
 
+  <h2 style="margin-top:20px">Ad mı, soyad mı? « le prénom », « le nom »</h2>
+  <p class="lead">Bu iki kelime Türkler için tuzaktır. « Nom » kelimesi « isim » gibi görünür ama formlarda ve resmî yerlerde <b>soyad</b> demektir. Adın ise « prénom »'dur.</p>
+  <div class="two">
+    <div class="idcard" aria-label="Örnek kimlik kartı">
+      <span class="idt">CARTE D'ÉTUDIANT · ÖĞRENCİ KARTI</span>
+      <div class="idr"><span>PRÉNOM</span><b>Emre</b><i>ad</i></div>
+      <div class="idr"><span>NOM</span><b>YILMAZ</b><i>soyad</i></div>
+    </div>
+    <div class="card stack">
+      <div class="ex"><button class="say" data-say="Mon prénom, c'est Emre." data-src="/a1/audio/m01/voc/m1-v20-ex-m.mp3"></button><div><span class="fr">Mon <mark>prénom</mark>, c'est Emre.</span><br><span class="tr">Adım Emre.</span></div></div>
+      <div class="ex"><button class="say" data-say="Mon nom, c'est Yılmaz." data-src="/a1/audio/m01/voc/m1-v19-ex.mp3"></button><div><span class="fr">Mon <mark>nom</mark>, c'est Yılmaz.</span><br><span class="tr">Soyadım Yılmaz.</span></div></div>
+      <div class="ex"><button class="say" data-say="Votre nom, s'il vous plaît ?" data-src="/a1/audio/m01/voc/m1-v10-ex.mp3"></button><div><span class="fr">Votre <mark>nom</mark>, s'il vous plaît ?</span><br><span class="tr">Soyadınız, lütfen?</span></div></div>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><p>Kelimenin başındaki « pré- » ön eki « önce » anlamına gelir. « Prénom », soyaddan <b>önce</b> gelen isimdir, yani adın.</p>
+      <div class="see"><span class="fr"><span class="add">pré</span>nom</span><span class="tr">soyaddan önce gelen = ad</span></div></li>
+    <li><p>Fransa'da formlarda soyad çoğu zaman büyük harflerle yazılır. Böylece hangisinin ad, hangisinin soyad olduğu karışmaz.</p>
+      <div class="see"><span class="fr">Emre <span class="add">YILMAZ</span></span></div></li>
+  </ol>
+  <div class="pnote"><strong>Öğretmenin notu</strong>Günlük konuşmada biri « Votre nom ? » diye sorarsa genellikle soyadını ya da adını ve soyadını birlikte söylersin. Kişisel bilgileri ve formları 2. modülde ayrıntılı olarak göreceğiz.</div>
+
+  <h2 style="margin-top:20px">Anlamadığında ne dersin?</h2>
+  <p class="lead">Yeni başlayan herkes bazen anlamaz. Bu çok normaldir. Önemli olan sessiz kalmamak. Aşağıdaki dört cümle seni her durumda kurtarır.</p>
+  <ol class="steps" style="margin:0">
+    <li><p>Sadece <b>« Pardon ? »</b> demek bile yeter. Sesin sonda yükselirse karşındaki, anlamadığını hemen anlar.</p>
+      <div class="see"><span class="fr"><span class="add">Pardon</span> ?</span><span class="tr">Efendim? · Pardon?</span></div></li>
+    <li><p>Tekrar etmesini istemek için arkasına bir soru ekle. Arkadaşına « tu peux », tanımadığın birine « vous pouvez » dersin.</p>
+      <div class="see"><button class="say" data-say="Pardon ? Tu peux répéter, s'il te plaît ?" data-src="/a1/audio/m01/dialogue/m1-d03.mp3"></button><span class="fr"><span class="add">Tu peux</span> répéter, s'il te plaît ?</span></div>
+      <div class="see"><button class="say" data-say="Vous pouvez répéter, s'il vous plaît ?" data-src="/a1/audio/m01/voc/m1-v30-ex.mp3"></button><span class="fr"><span class="add">Vous pouvez</span> répéter, s'il vous plaît ?</span></div></li>
+    <li><p>Karşındaki çok hızlı konuşuyorsa daha yavaş konuşmasını iste.</p>
+      <div class="see"><button class="say" data-say="Plus lentement, s'il vous plaît." data-src="/a1/audio/m01/voc/m1-v32-ex.mp3"></button><span class="fr">Plus <span class="add">lentement</span>, s'il vous plaît.</span><span class="tr">Daha yavaş, lütfen.</span></div></li>
+  </ol>
+  <div class="card stack">
+    <div class="ex"><button class="say" data-say="Pardon, je ne comprends pas." data-src="/a1/audio/m01/voc/m1-v12-ex.mp3"></button><div><span class="fr">Pardon, <mark>je ne comprends pas</mark>.</span><br><span class="tr">Pardon, anlamıyorum.</span></div></div>
+    <div class="ex"><button class="say" data-say="Je ne comprends pas." data-src="/a1/audio/m01/voc/m1-v33-ex.mp3"></button><div><span class="fr"><mark>Je ne comprends pas</mark>.</span><br><span class="tr">Anlamıyorum.</span></div></div>
+    <div class="ex"><button class="say" data-say="Vous pouvez répéter, s'il vous plaît ?" data-src="/a1/audio/m01/voc/m1-v30-ex.mp3"></button><div><span class="fr">Vous pouvez <mark>répéter</mark>, s'il vous plaît ?</span><br><span class="tr">Tekrar edebilir misiniz, lütfen?</span></div></div>
+    <div class="ex"><button class="say" data-say="Plus lentement, s'il vous plaît." data-src="/a1/audio/m01/voc/m1-v32-ex.mp3"></button><div><span class="fr"><mark>Plus lentement</mark>, s'il vous plaît.</span><br><span class="tr">Daha yavaş, lütfen.</span></div></div>
+  </div>
+  <div class="pnote"><strong>Öğretmenin notu</strong>« Je ne comprends pas » cümlesindeki « ne ... pas » olumsuzluk kalıbını 4. modülde, « tu peux » ve « vous pouvez » biçimlerindeki « pouvoir » fiilini 9. modülde ayrıntılı olarak göreceğiz. Şimdilik bu cümleleri kalıp olarak öğren.</div>
+
+  <h2 style="margin-top:20px">Teşekkür etmek ve özür dilemek</h2>
+  <p class="lead">Fransızcada kibarlık kelimeleri çok sık kullanılır. « Pardon » ve « excusez-moi » Türkçeye aynı şekilde çevrilir ama aynı durumda söylenmez.</p>
+  <div class="card stack">
+    <table class="poss">
+      <tr><td><b>merci</b><span class="tr">teşekkürler</span></td><td><button class="say" data-say="Merci beaucoup." data-src="/a1/audio/m01/voc/m1-v09-ex.mp3"></button>Merci <b>beaucoup</b>. <span class="tr">Çok teşekkürler.</span></td></tr>
+      <tr><td><b>non, merci</b><span class="tr">hayır, teşekkürler</span></td><td><button class="say" data-say="Non, merci." data-src="/a1/audio/m01/voc/m1-v16-ex.mp3"></button>Non, merci. <span class="tr">Bir şeyi kibarca reddederken.</span></td></tr>
+      <tr><td><b>pardon</b><span class="tr">pardon, affedersin</span></td><td><button class="say" data-say="pardon" data-src="/a1/audio/m01/voc/m1-v12.mp3"></button>Pardon ! <span class="tr">Küçük bir şey için: birine çarptığında, yol isterken, anlamadığında.</span></td></tr>
+      <tr><td><b>excusez-moi</b><span class="tr">affedersiniz</span></td><td><button class="say" data-say="Excusez-moi, vous êtes madame Martin ?" data-src="/a1/audio/m01/voc/m1-v13-ex.mp3"></button>Excusez-moi, vous êtes madame Martin ? <span class="tr">Birini durdurup soru sormadan önce.</span></td></tr>
+      <tr><td><b>je suis désolé(e)</b><span class="tr">üzgünüm</span></td><td><button class="say" data-say="Je suis désolée." data-src="/a1/audio/m01/gram/m1-gx04-f.mp3"></button>Je suis désolé(e). <span class="tr">Gerçekten üzgün olduğunda, bir hata yaptığında.</span></td></tr>
+    </table>
+  </div>
+  <ol class="steps">
+    <li><p><b>« excusez-moi »</b> kelimesinde « vous » biçimi gizlidir, bu yüzden kibardır. Tanımadığın birine soru sormadan önce söylersin.</p>
+      <div class="see"><span class="fr"><span class="add">Excusez-moi</span>, vous êtes madame Martin ?</span></div>
+      <p class="tr">Affedersiniz, siz Bayan Martin misiniz?</p></li>
+    <li><p><b>« désolé »</b> bir sıfattır, bu yüzden kadın « désolée » yazar. « pardon » ve « merci » ise hiç değişmez.</p>
+      <div class="see"><span class="fr">Je suis désolé.</span><span class="op">·</span><span class="fr">Je suis désolé<span class="add">e</span>.</span></div></li>
+  </ol>
+
+  <h2 style="margin-top:20px">Birini tanıştırmak: « voilà »</h2>
+  <p class="lead">Yanındaki kişiyi bir başkasına tanıtmak için tek bir kelime yeter.</p>
+  <ol class="steps" style="margin:0">
+    <li><p><b>« Voilà »</b> « işte » demektir. Arkasına kişiyi eklersin, fiil gerekmez.</p>
+      <div class="see"><span class="fr"><span class="add">Voilà</span> mon ami Ali.</span><span class="tr">İşte arkadaşım Ali.</span></div></li>
+    <li><p>Diyalogda Emre, öğretmeni Elif'e böyle tanıtıyor:</p>
+      <div class="see"><button class="say" data-say="Très bien. Voilà notre professeur, madame Martin." data-src="/a1/audio/m01/dialogue/m1-d08.mp3"></button><span class="fr"><span class="add">Voilà</span> notre professeur, madame Martin.</span></div>
+      <p class="tr">İşte öğretmenimiz, Bayan Martin.</p></li>
+    <li><p>Tanıştırılan kişiye « memnun oldum » dersin. Erkek « enchanté », kadın « enchantée » yazar. İkisi de aynı okunur.</p>
+      <div class="see"><span class="fr">Enchanté<span class="add">e</span> !</span><span class="tr">Memnun oldum!</span></div></li>
+  </ol>
+  <div class="card stack">
+    <div class="ex"><button class="say" data-say="Voilà mon ami Ali." data-src="/a1/audio/m01/voc/m1-v36-ex.mp3"></button><div><span class="fr"><mark>Voilà</mark> mon ami Ali.</span><br><span class="tr">İşte arkadaşım Ali.</span></div></div>
+    <div class="ex"><button class="say" data-say="Enchanté, madame." data-src="/a1/audio/m01/voc/m1-v25-ex-m.mp3"></button><div><span class="fr"><mark>Enchanté</mark>, madame.</span><br><span class="tr">Memnun oldum, hanımefendi. (erkek söylüyor)</span></div></div>
+    <div class="ex"><button class="say" data-say="Enchantée, madame." data-src="/a1/audio/m01/voc/m1-v25-ex-f.mp3"></button><div><span class="fr"><mark>Enchantée</mark>, madame.</span><br><span class="tr">Memnun oldum, hanımefendi. (kadın söylüyor)</span></div></div>
+  </div>
+
   <h2 style="margin-top:20px">Vurgulu zamirler</h2>
   <div class="card">
     <p class="tr" style="margin-bottom:6px">Kişiyi vurgulamak veya « ya sen? » diye sormak için kullanılır.</p>
     <div class="ex"><button class="say" data-say="Moi, je m'appelle Emre." data-src="/a1/audio/m01/gram/m1-g15.mp3"></button><div><span class="fr"><mark>Moi</mark>, je m'appelle Emre.</span><br><span class="tr">Ben, benim adım Emre.</span></div></div>
     <div class="ex"><button class="say" data-say="Et toi, tu t'appelles comment ?" data-src="/a1/audio/m01/gram/m1-g16.mp3"></button><div><span class="fr">Et <mark>toi</mark>, tu t'appelles comment ?</span><br><span class="tr">Ya sen, senin adın ne?</span></div></div>
     <div class="ex"><button class="say" data-say="Et vous, vous êtes madame Martin ?" data-src="/a1/audio/m01/gram/m1-g19.mp3"></button><div><span class="fr">Et <mark>vous</mark>, vous êtes madame Martin ?</span><br><span class="tr">Ya siz, siz Bayan Martin misiniz?</span></div></div>
+    <ol class="steps">
+      <li><p>« je » ve « tu » tek başlarına kullanılamaz, mutlaka bir fiille birlikte gelirler. Tek başına « ben » ya da « sen » demek için başka kelimeler vardır: <b>« moi »</b> ve <b>« toi »</b>.</p>
+        <div class="see"><span class="fr"><span class="del">Et tu ?</span></span><span class="op">→</span><span class="fr">Et <span class="add">toi</span> ?</span><span class="tr">Ya sen?</span></div></li>
+      <li><p>Cümlenin başına koyarsan kişiyi vurgular. Türkçedeki « ben ise », « bana gelince » gibidir. Arkasından « je » yine gelir.</p>
+        <div class="see"><span class="fr"><span class="add">Moi</span>, je m'appelle Emre.</span><span class="tr">Ben ise, benim adım Emre.</span></div></li>
+      <li><p>« vous » hiç değişmez: hem fiille hem tek başına aynı kelimedir.</p>
+        <div class="see"><span class="fr">Et <span class="add">vous</span> ?</span><span class="tr">Ya siz?</span></div></li>
+    </ol>
     <div style="margin-top:12px"><div class="pnote"><strong>Öğretmenin notu</strong>Diğer vurgulu zamirleri (lui, elle) ve « c'est » ile birini tanıtmayı 3. modülde göreceğiz.</div></div>
   </div>
 
@@ -476,12 +698,26 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
   <div class="two">
     <figure class="slot" data-id="M1-IMG-05" data-src="/a1/img/m01/m01-epeler.webp" data-dim="800 × 600 px" data-alt="Kayıt masasında adını söyleyen adam" style="aspect-ratio:4/3"></figure>
     <div class="card stack">
-      <p>Fransa'da adını sık sık kodlaman istenir. Harfe dokun ve okunuşunu dinle.</p>
-      <div class="abc" id="abc"><button aria-label="A harfi" data-l="A">A</button><button aria-label="B harfi" data-l="B">B</button><button aria-label="C harfi" data-l="C">C</button><button aria-label="D harfi" data-l="D">D</button><button aria-label="E harfi" data-l="E">E</button><button aria-label="F harfi" data-l="F">F</button><button aria-label="G harfi" data-l="G">G</button><button aria-label="H harfi" data-l="H">H</button><button aria-label="I harfi" data-l="I">I</button><button aria-label="J harfi" data-l="J">J</button><button aria-label="K harfi" data-l="K">K</button><button aria-label="L harfi" data-l="L">L</button><button aria-label="M harfi" data-l="M">M</button><button aria-label="N harfi" data-l="N">N</button><button aria-label="O harfi" data-l="O">O</button><button aria-label="P harfi" data-l="P">P</button><button aria-label="Q harfi" data-l="Q">Q</button><button aria-label="R harfi" data-l="R">R</button><button aria-label="S harfi" data-l="S">S</button><button aria-label="T harfi" data-l="T">T</button><button aria-label="U harfi" data-l="U">U</button><button aria-label="V harfi" data-l="V">V</button><button aria-label="W harfi" data-l="W">W</button><button aria-label="X harfi" data-l="X">X</button><button aria-label="Y harfi" data-l="Y">Y</button><button aria-label="Z harfi" data-l="Z">Z</button></div>
+      <p>Fransa'da adını sık sık kodlaman istenir. Harfe dokun ve okunuşunu dinle. Her harfin altında Türkçe okunuşu yazıyor. Sarı harfler Türkçedekinden farklı okunur.</p>
+      <div class="abc" id="abc"><button aria-label="A harfi" data-l="A">A<small>a</small></button><button aria-label="B harfi" data-l="B">B<small>be</small></button><button aria-label="C harfi" data-l="C">C<small>se</small></button><button aria-label="D harfi" data-l="D">D<small>de</small></button><button aria-label="E harfi" data-l="E" class="trap">E<small>ö</small></button><button aria-label="F harfi" data-l="F">F<small>ef</small></button><button aria-label="G harfi" data-l="G" class="trap">G<small>je</small></button><button aria-label="H harfi" data-l="H" class="trap">H<small>aş</small></button><button aria-label="I harfi" data-l="I" class="trap">I<small>i</small></button><button aria-label="J harfi" data-l="J" class="trap">J<small>ji</small></button><button aria-label="K harfi" data-l="K">K<small>ka</small></button><button aria-label="L harfi" data-l="L">L<small>el</small></button><button aria-label="M harfi" data-l="M">M<small>em</small></button><button aria-label="N harfi" data-l="N">N<small>en</small></button><button aria-label="O harfi" data-l="O">O<small>o</small></button><button aria-label="P harfi" data-l="P">P<small>pe</small></button><button aria-label="Q harfi" data-l="Q" class="trap">Q<small>kü</small></button><button aria-label="R harfi" data-l="R">R<small>er</small></button><button aria-label="S harfi" data-l="S">S<small>es</small></button><button aria-label="T harfi" data-l="T">T<small>te</small></button><button aria-label="U harfi" data-l="U" class="trap">U<small>ü</small></button><button aria-label="V harfi" data-l="V">V<small>ve</small></button><button aria-label="W harfi" data-l="W" class="trap">W<small>dubl ve</small></button><button aria-label="X harfi" data-l="X">X<small>iks</small></button><button aria-label="Y harfi" data-l="Y" class="trap">Y<small>i grek</small></button><button aria-label="Z harfi" data-l="Z">Z<small>zed</small></button></div>
       <div class="ex"><button class="say" data-say="Vous pouvez épeler votre nom, s'il vous plaît ?" data-src="/a1/audio/m01/gram/m1-g20.mp3"></button><div><span class="fr">Vous pouvez épeler votre nom, s'il vous plaît ?</span><br><span class="tr">Adınızı harf harf söyleyebilir misiniz, lütfen?</span></div></div>
       <div class="pnote"><strong>Öğretmenin notu</strong>« Vous pouvez... ? » kalıbındaki « pouvoir » fiilini 9. modülde ayrıntılı olarak göreceğiz. Şimdilik bu cümleyi kalıp olarak öğren.</div>
     </div>
   </div>
+  <ol class="steps">
+    <li><p><b>E, I ve U harflerine dikkat.</b> Fransızcada « E » harfinin adı « ö », « U » harfinin adı « ü » gibi okunur. « I » harfi her zaman noktalı « i »'dir: Fransız alfabesinde « ı » yoktur.</p>
+      <div class="see"><span class="fr">E</span><span class="prono">[ö]</span><span class="op">·</span><span class="fr">I</span><span class="prono">[i]</span><span class="op">·</span><span class="fr">U</span><span class="prono">[ü]</span></div></li>
+    <li><p><b>G ve J en çok karıştırılan iki harftir.</b> « G » harfinin adı « je », « J » harfinin adı « ji » okunur. Yani beklediğinin tam tersi.</p>
+      <div class="see"><span class="fr">G</span><span class="prono">[je]</span><span class="op">·</span><span class="fr">J</span><span class="prono">[ji]</span></div></li>
+    <li><p><b>Adı uzun olan harfler:</b> « H » aş, « Q » kü, « W » dubl ve, « Y » i grek, « Z » zed.</p>
+      <div class="see"><span class="fr">H</span><span class="prono">[aş]</span><span class="op">·</span><span class="fr">W</span><span class="prono">[dubl ve]</span><span class="op">·</span><span class="fr">Y</span><span class="prono">[i grek]</span></div></li>
+    <li><p><b>Türkçe harfleri nasıl söylersin?</b> « ç » harfi Fransızcada da vardır ve adı « c cédille »'dir [se se-diy]. « ş », « ğ » ve « ı » ise yoktur: yerlerine « s », « g » ve « i » dersin. « ö » ve « ü » için « o » ve « u » demen yeterlidir.</p>
+      <div class="see"><span class="fr">Yılmaz</span><span class="op">→</span><span class="fr">Y, I, L, M, A, Z</span></div>
+      <div class="see"><span class="fr">Çağlar</span><span class="op">→</span><span class="fr">C cédille, A, G, L, A, R</span></div></li>
+    <li><p><b>Aynı harf iki kez geliyorsa</b> « deux » (iki) dersin. Böylece harfi iki kez tekrarlaman gerekmez.</p>
+      <div class="see"><span class="fr">appelle</span><span class="op">→</span><span class="fr">A, <span class="add">deux P</span>, E, <span class="add">deux L</span>, E</span></div></li>
+  </ol>
+  <div class="tip"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1D1A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.3 1.6 1.5 2.5h5c.2-.9.7-1.7 1.5-2.5A6 6 0 0 0 12 3z"/></svg></div><div><strong>Öğretmenin tavsiyesi</strong>Kendi adını ve soyadını Fransızca harflerle birkaç kez yüksek sesle kodla. Sınavda, otelde, telefonda, her yerde ilk sorulan şey budur.</div></div>
 </section>
 
 <section id="kelimeler">
@@ -789,7 +1025,7 @@ function drawVoc(){
 }
 
 /* Alphabet */
-$('#abc').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>'<button data-l="'+l+'" aria-label="'+l+' harfi">'+l+'</button>').join('');
+const ABC_PR={"A": "a", "B": "be", "C": "se", "D": "de", "E": "ö", "F": "ef", "G": "je", "H": "aş", "I": "i", "J": "ji", "K": "ka", "L": "el", "M": "em", "N": "en", "O": "o", "P": "pe", "Q": "kü", "R": "er", "S": "es", "T": "te", "U": "ü", "V": "ve", "W": "dubl ve", "X": "iks", "Y": "i grek", "Z": "zed"},ABC_TRAP='EGHIJQUWY';$('#abc').innerHTML=Object.keys(ABC_PR).map(l=>'<button data-l="'+l+'" aria-label="'+l+' harfi"'+(ABC_TRAP.includes(l)?' class="trap"':'')+'>'+l+'<small>'+ABC_PR[l]+'</small></button>').join('');
 $$('#abc button').forEach(b=>b.onclick=()=>say(b.dataset.l.toLowerCase(),'/a1/audio/m01/alphabet/'+b.dataset.l.toLowerCase()+'.mp3'));
 
 /* Moteur de questions. type qcm : {q, o:[...], a:index, e, say?} · type gap : {q, a:[réponses acceptées], e} */
