@@ -1120,7 +1120,7 @@ _M10_REC = [
 ]
 
 FIS[10] = dict(
-    title="Planlar ve davetler", title_fr="Projets et invitations",
+    title="Planlar ve davetler", title_fr="Projets et invitations", video="https://youtu.be/8TMhmzbjox4",
     sections=[
         dict(kind="dialogue", title="Diyalog", small="Emre arkadaşlarını davet ediyor", img="a1/img/m10/m10-dialogue.webp",
              lines=[
