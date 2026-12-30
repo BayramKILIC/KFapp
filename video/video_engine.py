@@ -114,9 +114,10 @@ def Box(id, x, y, w, h, fill="card", outline="line", radius=24, width=2, alpha=1
     return dict(type="box", id=id, x=x, y=y, w=w, h=h, fill=fill, outline=outline, radius=radius, width=width, alpha=alpha)
 
 
-def Img(id, path, x, y, w, h, radius=24, top=False):
-    """top=True : dessinée par-dessus les tracés et les pastilles (portrait qui se déplace sur le plan)."""
-    return dict(type="image", id=id, path=path, x=x, y=y, w=w, h=h, radius=radius, top=top)
+def Img(id, path, x, y, w, h, radius=24, top=False, fy=0.5):
+    """top=True : dessinée par-dessus les tracés et les pastilles (portrait qui se déplace sur le plan).
+    fy : où recadrer en hauteur quand l'image est plus haute que la case (0 = en haut, 0.5 = au milieu)."""
+    return dict(type="image", id=id, path=path, x=x, y=y, w=w, h=h, radius=radius, top=top, fy=fy)
 
 
 def Arrow(id, frm, to, color="gold", width=7, curve=0, head=24):
@@ -380,8 +381,8 @@ def draw_text(img, el, lay, dy=0, alpha=1.0):
 _img_cache = {}
 
 
-def load_image(path, w, h, radius):
-    key = (path, w, h, radius)
+def load_image(path, w, h, radius, fy=0.5):
+    key = (path, w, h, radius, fy)
     if key in _img_cache:
         return _img_cache[key]
     p = SITE_ROOT / path.lstrip("/")
@@ -389,7 +390,7 @@ def load_image(path, w, h, radius):
         im = Image.open(p).convert("RGBA")
         r = max(w / im.width, h / im.height)
         im = im.resize((max(1, round(im.width * r)), max(1, round(im.height * r))), Image.LANCZOS)
-        l, t = (im.width - w) // 2, (im.height - h) // 2
+        l, t = (im.width - w) // 2, int((im.height - h) * fy)
         im = im.crop((l, t, l + w, t + h))
     else:
         im = Image.new("RGBA", (w, h), PALETTE["tint"] + (255,))
@@ -684,7 +685,7 @@ class Renderer:
                 if not full:
                     img.alpha_composite(layer)
             elif t == "image" and not e.get("top"):
-                im = load_image(e["path"], e["w"], e["h"], e["radius"])
+                im = load_image(e["path"], e["w"], e["h"], e["radius"], e.get("fy", 0.5))
                 if a < 1:
                     im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
                 img.alpha_composite(im, (int(e["x"]), int(e["y"] + dy)))
@@ -703,7 +704,7 @@ class Renderer:
                 draw_dot(img, e, ease if i in enter else 1.0)
         for i, e in state.items():
             if e["type"] == "image" and e.get("top"):
-                im = load_image(e["path"], e["w"], e["h"], e["radius"])
+                im = load_image(e["path"], e["w"], e["h"], e["radius"], e.get("fy", 0.5))
                 a = ease if i in enter else 1.0
                 if a < 1:
                     im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
