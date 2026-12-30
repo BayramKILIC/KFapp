@@ -1046,7 +1046,7 @@ window.addEventListener("scroll",tick,{passive:true});tick();})();
 /* UX-JS-DEBUT */
 /* ===== UX : un seul audio à la fois, progression mémorisée, reprise, grammaire repliable, barre mobile ===== */
 (function(){
-const N=10,KEY='kf-a1-m'+N+'-';
+const N='Ek modül 1',KEY='kf-a1-ek1-';
 const get=k=>{try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 
@@ -1093,7 +1093,7 @@ if(sb){
     if(/Tebrikler/.test(box.textContent)&&!$('.after-pass',box)){
       const nx=$$('.pager a').find(a=>/Sonraki/.test(a.textContent)),pdf=$('a[href$="-ozet.pdf"]');
       const d=document.createElement('div');d.className='after-pass';
-      d.innerHTML=(nx?'<a class="go" href="'+nx.getAttribute('href')+'">Modül '+(N+1)+"'"+(['','','ye','e','e','e','ya','ye','e','a','a','e','ye'][N+1]||'e')+' geç →</a>':'')+(pdf?'<a href="'+pdf.getAttribute('href')+'" download>Özet fişini indir (PDF) ↓</a>':'');
+      d.innerHTML=(nx?'<a class="go" href="'+nx.getAttribute('href')+'">Ek modül 2\'ye geç →</a>':'')+(pdf?'<a href="'+pdf.getAttribute('href')+'" download>Özet fişini indir (PDF) ↓</a>':'');
       if(d.innerHTML)(h.parentElement||box).appendChild(d);
     }
   };
@@ -1171,7 +1171,7 @@ function spy(){
   const show=side.getBoundingClientRect().bottom<top;
   bar.classList.toggle('on',show);if(!show&&sheet.classList.contains('on'))toggle(false);
   let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<top+120)i=k});
-  if(i!==now){now=i;bar.querySelector('.cur').innerHTML=i<0?'Modül '+N:'<small>'+(i+1)+' / '+secs.length+'</small>'+names[i];if(i>1)set('pos',secs[i].id)}
+  if(i!==now){now=i;bar.querySelector('.cur').innerHTML=i<0?N:'<small>'+(i+1)+' / '+secs.length+'</small>'+names[i];if(i>1)set('pos',secs[i].id)}
   const H=document.documentElement.scrollHeight-innerHeight;
   bar.querySelector('.ln i').style.width=(H>0?Math.min(100,scrollY/H*100):0)+'%';
 }
