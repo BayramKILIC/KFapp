@@ -1394,7 +1394,7 @@ _EK1_REC = [
 
 FIS["ek1"] = dict(
     badge="Ek 1", mod="Ek modül 1", file="ek1",
-    title="Geçmişi anlatmak", title_fr="Raconter au passé",
+    title="Geçmişi anlatmak", title_fr="Raconter au passé", video="https://youtu.be/FjQpKfWr53g",
     sections=[
         dict(kind="dialogue", title="Diyalog", small="Emre tatilden döndü", img="a1/img/ek1/ek1-dialogue.webp",
              lines=[
