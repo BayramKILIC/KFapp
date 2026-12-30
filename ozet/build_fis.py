@@ -7,6 +7,7 @@ Pas de couverture pleine page : le titre et le QR code sont en haut de la page 1
 Lancement, depuis la racine KFapp :
   py ozet/build_fis.py 1
   py ozet/build_fis.py 1 2 3 --site     (écrit directement a1/pdf/mNN-ozet.pdf, les fiches du site)
+  py ozet/build_fis.py ek2 --site       (Ek modül 2 : a1/pdf/ek2-ozet.pdf)
 Sortie par défaut : ozet/out/mNN-fis.pdf
 """
 import html
@@ -217,11 +218,15 @@ def pair(a, b, n):
 
 def build(num):
     m = FIS[num]
+    badge = m.get("badge", str(num))            # modules « Ek » : badge, nom et fichier propres
+    modname = m.get("mod", f"Modül {num}")
+    stem = m.get("file", f"m{num:02d}" if isinstance(num, int) else str(num))
     qr = (f'<div class="qr"><img src="{qr_uri(m["video"])}" alt="QR">Ders videosu<br>(YouTube)</div>' if m.get("video") else "")
-    head = f"""<div class="head"><div class="num">{num}</div><div class="mid">
+    bstyle = ' style="font-size:20pt"' if len(badge) > 2 else ""
+    head = f"""<div class="head"><div class="num"{bstyle}>{E(badge)}</div><div class="mid">
   <div class="brand"><img src="{data_uri(HERE / 'logo.jpg', 'image/jpeg')}" alt="">Kolay <span>Fransızca</span></div>
   <h1>{E(m['title'])}</h1>
-  <p class="sub"><b>Özet ve alıştırma fişi</b> · DELF A1 Hazırlık · Modül {num} · {E(m['title_fr'])}</p></div>{qr}</div>"""
+  <p class="sub"><b>Özet ve alıştırma fişi</b> · DELF A1 Hazırlık · {E(modname)} · {E(m['title_fr'])}</p></div>{qr}</div>"""
     parts, n = [], 1
     for item in m["sections"]:
         if isinstance(item, tuple):
@@ -230,13 +235,13 @@ def build(num):
         else:
             parts.append(render(item, n))
             n += 1
-    doc = f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Modül {num} · Özet ve alıştırma fişi</title>
+    doc = f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>{E(modname)} · Özet ve alıştırma fişi</title>
 <style>{font_css()}{CSS}</style></head><body>{head}{"".join(parts)}</body></html>"""
     out = HERE / "out"
     out.mkdir(exist_ok=True)
-    out_html = out / f"m{num:02d}-fis.html"
+    out_html = out / f"{stem}-fis.html"
     out_html.write_text(doc, encoding="utf-8")
-    pdf = (ROOT / "a1" / "pdf" / f"m{num:02d}-ozet.pdf") if "--site" in sys.argv else out / f"m{num:02d}-fis.pdf"
+    pdf = (ROOT / "a1" / "pdf" / f"{stem}-ozet.pdf") if "--site" in sys.argv else out / f"{stem}-fis.pdf"
     chrome = next((c for c in ("chrome", "google-chrome", "chromium", "chromium-browser",
                                 r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                                 r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe")
@@ -249,5 +254,5 @@ def build(num):
 
 
 if __name__ == "__main__":
-    for a in [x for x in sys.argv[1:] if x.isdigit()] or ["1"]:
-        build(int(a))
+    for a in [x for x in sys.argv[1:] if not x.startswith("--")] or ["1"]:
+        build(int(a) if a.isdigit() else a)          # 1 … 10, ou « ek2 »
