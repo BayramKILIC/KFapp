@@ -527,7 +527,7 @@ for i, (w, tr, au, ex, extr, exau) in enumerate(WHEN):
     b.append(beat(clear=(i == 0), hide=[] if i == 0 else PANEL_IDS,
                   show=([Img("whn", IMG + "ek1-dialogue.webp", 60, 190, 1080, 720, radius=28)] if i == 0 else [])
                   + panel(w, tr, ex, extr, f"Ne zaman? · {i + 1} / {len(WHEN)}", wsize=84 if len(w) < 12 else 58, px=1200),
-                  say=[au, TR(tr), exau, TR(extr)], lead=0.05, pause=0.3))
+                  say=[au, TR(tcap(tr.replace("(", "").replace(")", "")) + "."), exau, TR(extr)], lead=0.05, pause=0.3))
 b += [beat(clear=True, show=title("« geçen »", "Bu kelime bir sıfat: ismin cinsiyetine uyar.") + [
           T("x1", "samedi dernier", 140, 330, size=80, font="display"), T("x1p", "der-nye", 900, 345, size=66, font="display", color="brand"),
           T("x1t", "geçen cumartesi", 1300, 355, size=44, font="regular", color="soft")],
@@ -651,7 +651,7 @@ for i, (k, (w, tr, n, ex, extr)) in enumerate(OBJ.items()):
     b.append(beat(clear=(i == 0), hide=[] if i == 0 else PANEL_IDS,
                   show=grid("o", list(OBJ), k, 4, 60, 150, 272, 388, 10, 210, [v[0] for v in OBJ.values()])
                   + panel(w, tr, ex, extr, f"Kelimeler · {i + 1} / {len(OBJ)}", wsize=84 if len(w) < 12 else 64),
-                  say=[V(n), TR(tr), V(n, ex=True), TR(extr)], lead=0.05, pause=0.3))
+                  say=[V(n), TR(tcap(tr.replace("(", "").replace(")", "")) + "."), V(n, ex=True), TR(extr)], lead=0.05, pause=0.3))
 KEYS = [("passer (des vacances)", "(tatil) geçirmek", 9, "J'ai [passé|hl] deux semaines en Turquie.", "Türkiye'de iki hafta geçirdim."),
         ("visiter", "gezmek, ziyaret etmek", 10, "Nous avons [visité|hl] la Cappadoce.", "Kapadokya'yı gezdik."),
         ("les nouvelles", "haberler", 13, "Donne-moi de tes [nouvelles|hl] !", "Bana haberlerini ver!"),
@@ -662,7 +662,7 @@ for i, (w, tr, n, ex, extr) in enumerate(KEYS):
         Box(f"kb{i}", x, y, 820, 330, fill="card", outline="brand", radius=28, width=3),
         T(f"kw{i}", w, x + 36, y + 28, size=58 if len(w) < 16 else 46, font="display", color="brand"), T(f"kt{i}", tr, x + 36, y + 106, size=38, font="regular", color="soft"),
         T(f"ke{i}", ex, x + 36, y + 180, size=40, max_w=740, line_h=1.25), T(f"kr{i}", extr, x + 36, y + 260, size=32, font="regular", color="soft", max_w=740)],
-                  say=[V(n), TR(tr), V(n, ex=True), TR(extr)], lead=0.05, pause=0.25))
+                  say=[V(n), TR(tcap(tr.replace("(", "").replace(")", "")) + "."), V(n, ex=True), TR(extr)], lead=0.05, pause=0.25))
 REST = [("hier", "dün"), ("avant-hier", "evvelsi gün"), ("dernier / dernière", "geçen"), ("il y a (deux jours)", "(iki gün) önce"),
         ("depuis", "-den beri, -dır"), ("venir de", "az önce"), ("c'était", "...ydı, ...di"), ("d'abord", "önce, ilk olarak"),
         ("ensuite", "sonra"), ("enfin", "en sonunda"), ("arriver", "varmak, gelmek"), ("rester", "kalmak"),
