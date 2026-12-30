@@ -7,7 +7,7 @@ Pas de couverture pleine page : le titre et le QR code sont en haut de la page 1
 Lancement, depuis la racine KFapp :
   py ozet/build_fis.py 1
   py ozet/build_fis.py 1 2 3 --site     (écrit directement a1/pdf/mNN-ozet.pdf, les fiches du site)
-  py ozet/build_fis.py ek2 --site       (Ek modül 2 : a1/pdf/ek2-ozet.pdf)
+  py ozet/build_fis.py ek1 ek2 --site   (Ek modül 1 et 2 : a1/pdf/ek1-ozet.pdf, ek2-ozet.pdf)
 Sortie par défaut : ozet/out/mNN-fis.pdf
 """
 import html
