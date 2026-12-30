@@ -347,6 +347,7 @@ def draw_text(img, el, lay, dy=0, alpha=1.0):
     d = ImageDraw.Draw(layer)
     base = col(el["color"])
     fnt = lay["font"]
+    segs = []
     for a, b, x0, y0 in lay["lines"]:
         k = a
         while k < b:
@@ -354,24 +355,23 @@ def draw_text(img, el, lay, dy=0, alpha=1.0):
             j = k
             while j < b and lay["styles"][j] == sname:
                 j += 1
-            seg = lay["plain"][k:j]
-            st = style_of(sname, base)
-            sx = x0 + fnt.getlength(lay["plain"][a:k])
-            sw = fnt.getlength(seg)
-            y = y0 + dy
-            if st["bg"] is not None and seg.strip():
-                pad = el["size"] * 0.14
-                d.rounded_rectangle((sx - pad, y - pad * 0.4, sx + sw + pad, y + el["size"] * 1.18), radius=int(pad * 1.6), fill=st["bg"] + (255,))
-            fnt.draw(d, (sx, y), seg, st["color"] + (255,))
-            if st["bold"]:                                                 # gras simulé : second passage légèrement décalé
-                fnt.draw(d, (sx + max(1.0, el["size"] * 0.028), y), seg, st["color"] + (255,))
-            if st["strike"] and seg.strip():
-                ly = y + el["size"] * 0.62
-                d.line((sx - 2, ly, sx + sw + 2, ly), fill=st["color"] + (255,), width=max(3, el["size"] // 12))
-            if st["under"] and seg.strip():
-                ly = y + el["size"] * 1.12
-                d.line((sx, ly, sx + sw, ly), fill=st["color"] + (255,), width=max(3, el["size"] // 14))
+            segs.append((lay["plain"][k:j], style_of(sname, base), x0 + fnt.getlength(lay["plain"][a:k]), y0 + dy))
             k = j
+    for seg, st, sx, y in segs:                                            # fonds d'abord : ils ne couvrent jamais le texte voisin (ex. l'apostrophe de « J'ai »)
+        if st["bg"] is not None and seg.strip():
+            pad = el["size"] * 0.14
+            d.rounded_rectangle((sx - pad, y - pad * 0.4, sx + fnt.getlength(seg) + pad, y + el["size"] * 1.18), radius=int(pad * 1.6), fill=st["bg"] + (255,))
+    for seg, st, sx, y in segs:
+        sw = fnt.getlength(seg)
+        fnt.draw(d, (sx, y), seg, st["color"] + (255,))
+        if st["bold"]:                                                 # gras simulé : second passage légèrement décalé
+            fnt.draw(d, (sx + max(1.0, el["size"] * 0.028), y), seg, st["color"] + (255,))
+        if st["strike"] and seg.strip():
+            ly = y + el["size"] * 0.62
+            d.line((sx - 2, ly, sx + sw + 2, ly), fill=st["color"] + (255,), width=max(3, el["size"] // 12))
+        if st["under"] and seg.strip():
+            ly = y + el["size"] * 1.12
+            d.line((sx, ly, sx + sw, ly), fill=st["color"] + (255,), width=max(3, el["size"] // 14))
     if layer is not img:
         layer.putalpha(layer.getchannel("A").point(lambda v: int(v * a_)))
         img.alpha_composite(layer)

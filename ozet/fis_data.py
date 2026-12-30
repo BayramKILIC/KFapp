@@ -1376,7 +1376,7 @@ FIS["ek2"] = dict(
 )
 
 _EK1_MUST = [
-    ("hier", "yer", "dün"), ("dernier / dernière", "dörnye / dörnyer", "geçen"), ("il y a (deux jours)", "ilya (dö jur)", "(iki gün) önce"),
+    ("hier", "yer", "dün"), ("dernier / dernière", "dernye / dernyer", "geçen"), ("il y a (deux jours)", "ilya (dö jur)", "(iki gün) önce"),
     ("depuis", "döpüi", "-den beri, -dır"), ("venir de (+ mastar)", "vönir dö", "az önce ..."), ("c'était", "sete", "...ydı, ...di"),
     ("d'abord", "dabor", "önce, ilk olarak"), ("ensuite", "aⁿsüit", "sonra"), ("passer (des vacances)", "pase (de vakaⁿs)", "(tatil) geçirmek"),
     ("visiter", "vizite", "gezmek, ziyaret etmek"), ("arriver", "arive", "varmak, gelmek"), ("rester", "reste", "kalmak"),
