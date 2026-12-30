@@ -1227,7 +1227,7 @@ FIS[10] = dict(
 
 FIS["ek2"] = dict(
     badge="Ek 2", mod="Ek modül 2", file="ek2",
-    title="DELF A1'e hazır ol", title_fr="Prêt(e) pour le DELF A1",
+    title="DELF A1'e hazır ol", title_fr="Prêt(e) pour le DELF A1", video="https://youtu.be/LqV9JnTimcw",
     sections=[
         dict(kind="table", title="DELF A1 bir bakışta", small="4 bölüm · 100 puan",
              head=("Bölüm", "Süre", "Ne yapıyorsun?", "Puan"), cls=("k", "s", "c", "s"),
